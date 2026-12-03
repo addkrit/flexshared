@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แชร์ให้เพื่อน · Develop Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Sarabun:wght@400;600&display=swap">
+<style>
+  :root { --navy:#13213A; --green:#0B7A55; --mint:#2BC48A; --ink:#3F4B60; --muted:#7A8599; --line:#E2DDD1; --bg:#F5F3EE; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Sarabun', Tahoma, sans-serif; background:var(--bg); color:var(--navy); min-height:100vh; }
+  header { background:var(--navy); color:#F5F3EE; padding:18px 18px 16px; }
+  header .eb { font-family:'Kanit'; font-weight:600; font-size:12px; letter-spacing:1px; color:var(--mint); }
+  header h1 { font-family:'Kanit'; font-weight:700; font-size:24px; margin-top:2px; }
+  main { padding:16px; max-width:520px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .card img { width:100%; display:block; background:var(--navy); object-fit:cover; max-height:420px; }
+  .card .tx { padding:12px 14px; }
+  .card .tx p { font-size:15px; line-height:1.45; color:var(--ink); }
+  .card .tx p:first-child { font-family:'Kanit'; font-weight:600; color:var(--navy); font-size:17px; }
+  .badge { display:inline-block; margin:10px 14px 0; font-size:12px; font-weight:600; color:var(--green); background:#E3F6EE; border-radius:20px; padding:2px 10px; }
+  .btn { display:block; width:100%; border:0; border-radius:12px; padding:14px; font-family:'Kanit'; font-weight:600; font-size:17px; cursor:pointer; margin-top:12px; text-align:center; text-decoration:none; }
+  .primary { background:var(--green); color:#fff; }
+  .secondary { background:#fff; color:var(--navy); border:1px solid var(--line); }
+  .btn:disabled { opacity:.5; }
+  .msg { margin-top:14px; font-size:15px; line-height:1.5; color:var(--ink); }
+  .ok { color:var(--green); font-family:'Kanit'; font-weight:600; font-size:20px; }
+  .err { color:#B42318; }
+  .stats { display:flex; gap:10px; margin-top:12px; }
+  .stats div { flex:1; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; }
+  .stats b { display:block; font-family:'Kanit'; font-size:24px; color:var(--green); }
+  .stats span { font-size:12px; color:var(--muted); }
+  .hide { display:none !important; }
+  .spin { margin:40px auto; width:36px; height:36px; border:4px solid var(--line); border-top-color:var(--green); border-radius:50%; animation:s 1s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:18px 0 28px; }
+</style>
+</head>
+<body>
+<header><p class="eb">DEVELOP MARKETING · LINE @642brlzk</p><h1>🔗 แชร์ให้เพื่อน</h1></header>
+<main>
+  <div id="loading" class="spin"></div>
+  <section id="view" class="hide">
+    <div class="card"><span id="count" class="badge hide"></span><img id="img" class="hide" alt=""><div class="tx" id="tx"></div></div>
+    <button id="share" class="btn primary">เลือกเพื่อน / กลุ่มที่จะส่ง</button>
+    <p id="who" class="msg"></p>
+  </section>
+  <section id="done" class="hide">
+    <p class="ok">✅ แชร์แล้ว ขอบคุณครับ</p>
+    <p class="msg">เพื่อนจะได้การ์ดนี้พร้อมปุ่ม "🔗 แชร์ต่อ" ส่งต่อกันได้เรื่อย ๆ และทุกคนที่เข้ามาจากการ์ดของคุณจะนับเป็นยอดชวนของคุณ</p>
+    <div class="stats"><div><b id="nShare">0</b><span>คุณแชร์แล้ว (ครั้ง)</span></div><div><b id="nInvite">0</b><span>ชวนสำเร็จ (คน)</span></div></div>
+    <button id="again" class="btn primary">แชร์อีกครั้ง</button>
+    <button id="copy" class="btn secondary">📋 คัดลอกลิงก์ชวนของฉัน</button>
+    <a id="chat" class="btn secondary" href="#">💬 คุยกับ Develop Marketing</a>
+    <button id="close" class="btn secondary">ปิด</button>
+  </section>
+  <p id="error" class="msg err hide"></p>
+</main>
+<footer>Develop Marketing · <a href="https://develop-marketing.com/" target="_blank" rel="noopener">develop-marketing.com</a></footer>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="config.js"></script>
+<script src="share.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
