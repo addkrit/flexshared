@@ -536,6 +536,7 @@
       const btn = (label, uri, style, color) => Object.assign({ type: 'button', style: style || 'secondary', height: 'sm',
         action: { type: 'uri', label, uri } }, color ? { color } : {});
       const body = [
+        t('🔍 แตะตรงนี้เพื่อซูมรูป', { size: 'xxs', color: '#7A8599', align: 'center', action: { type: 'uri', label: 'ซูมรูป', uri: c.img } }),
         t('#' + c.n + '  ' + c.name, { weight: 'bold', size: 'md', maxLines: 2 }),
         { type: 'box', layout: 'baseline', spacing: 'sm', contents: [
           { type: 'text', text: '★ ' + Number(c.r).toFixed(2), color: '#E8590C', weight: 'bold', size: 'sm', flex: 0 },
